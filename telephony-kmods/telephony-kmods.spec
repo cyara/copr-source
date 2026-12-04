@@ -10,12 +10,12 @@
 %endif
 
 %if 0%{?el9}
-%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-687.15.1.el9_8}
+%{!?kmod_kernel_version: %define kmod_kernel_version 5.14.0-741.22.1.el9_9}
 %endif
 
 Name:		telephony-kmods
 Version:	1.0
-Release:	24%{?dist}
+Release:	26%{?dist}
 Summary:	Telephony kernel modules
 License:	GPLv2
 URL:		http://www.kernel.org/
@@ -247,6 +247,12 @@ exit 0
 
 
 %changelog
+* Thu Dec 03 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 1.0-26
+- Rebuild for CyaraOS 9.9 kernel 741.22.1 (AlmaLinux 9.9)
+
+* Wed Dec 02 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 1.0-25
+- Rebuild for CyaraOS 9.8.6 kernel 687.65.1 (patches CVE-2026-74580 and CVE-2026-98432)
+
 * Fri Jun 19 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 1.0-24
 - Fix from_timer compat in wanpipe for el9 kernel 687.15.1
 

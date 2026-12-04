@@ -12,9 +12,10 @@
 # Deelish
 # Bunlick
 # Smorane
-%global release_name Shanbally
+# Shanbally
+%global release_name Tragumna
 %global major   9
-%global minor   8
+%global minor   9
 %global dist .el%{major}
 %global eol_date 2032-06-01
 
@@ -323,6 +324,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Wed Dec 03 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 9.9-1
+- CyaraOS 9.9 (Tragumna)
+
 * Mon Nov 24 2025 Patrick Coakley <patrick.coakley@cyara.com> - 9.7-1
 - CyaraOS 9.7
 
