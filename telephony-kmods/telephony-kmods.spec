@@ -15,7 +15,7 @@
 
 Name:		telephony-kmods
 Version:	1.0
-Release:	26%{?dist}
+Release:	27%{?dist}
 Summary:	Telephony kernel modules
 License:	GPLv2
 URL:		http://www.kernel.org/
@@ -114,6 +114,14 @@ echo "override dahdi * weak-updates/dahdi" > dahdi-linux-complete-%{dahdi_versio
 echo "override wanpipe * weak-updates/wanpipe" > wanpipe-%{wanpipe_version}/kmod-wanpipe.conf
 
 %build
+# kernel-core and kernel-devel can be different versions in COPR chroots (e.g. BaseOS vs AppStream lag).
+# kernel-devel creates /usr/src/kernels/$KVERS but the /lib/modules/$KVERS/build symlink is
+# created by kernel-core. Create it here if missing so DAHDI make can find the kernel source.
+mkdir -p /lib/modules/%{kmod_kernel_version}.%{_arch}
+test -L /lib/modules/%{kmod_kernel_version}.%{_arch}/build || \
+    ln -sf /usr/src/kernels/%{kmod_kernel_version}.%{_arch} \
+           /lib/modules/%{kmod_kernel_version}.%{_arch}/build
+
 cd dahdi-linux-complete-%{dahdi_version}+%{dahdi_version}/linux
 KVERS=%{kmod_kernel_version}.%{_arch} %{__make} modules
 
@@ -247,6 +255,9 @@ exit 0
 
 
 %changelog
+* Mon Dec 15 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 1.0-27
+- Fix COPR build: create /lib/modules symlink when kernel-devel and kernel-core versions differ
+
 * Wed Dec 03 2026 Srikanth Mittapally <srikanth.mittapally@cyara.com> - 1.0-26
 - Rebuild for CyaraOS 9.9 kernel 741.22.1 (AlmaLinux 9.9)
 
